@@ -11,9 +11,6 @@ jobs:
   build-iso:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
       - name: Free up disk space
         run: |
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
@@ -25,10 +22,11 @@ jobs:
           docker run --rm --privileged \
             -v "$PWD/out:/out" \
             ghcr.io/blue-build/cli:latest \
-            generate-iso --iso-name hydraos --output-dir /out image ghcr.io/k6-veni/hydraos:latest
+            bluebuild generate-iso --iso-name hydraos --output-dir /out image ghcr.io/k6-veni/hydraos:latest
 
       - name: Upload ISO artifact
         uses: actions/upload-artifact@v4
         with:
           name: hydraos-iso
           path: out/*.iso
+          retention-days: 1
