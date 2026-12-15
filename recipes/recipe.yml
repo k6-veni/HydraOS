@@ -7,7 +7,7 @@ description: Autorski system HydraOS na bazie Fedory z COSMIC, izolowanymi konte
 
 # the base image to build on top of (FROM) and the version tag to use
 base-image: ghcr.io/ublue-os/cosmic-atomic-main
-image-version: latest # You can pin to a specific version of Fedora as well
+image-version: "45" # You can pin to a specific version of Fedora as well
 
 # module configuration, executed in order
 # you can include multiple instances of the same module
