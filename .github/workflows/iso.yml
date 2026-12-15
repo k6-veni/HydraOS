@@ -20,6 +20,7 @@ jobs:
         run: |
           mkdir -p out
           docker run --rm --privileged \
+            -v /var/run/docker.sock:/var/run/docker.sock \
             -v "$PWD/out:/out" \
             ghcr.io/blue-build/cli:latest \
             bluebuild generate-iso --iso-name hydraos --output-dir /out image ghcr.io/k6-veni/hydraos:latest
