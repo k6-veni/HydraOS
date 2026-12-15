@@ -14,14 +14,21 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Generate ISO
-        uses: blue-build/github-action/generate-iso@v1.9
-        with:
-          image: ghcr.io/k6-veni/hydraos:latest
-          iso_name: hydraos
+      - name: Free up disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h
+
+      - name: Generate ISO via BlueBuild CLI
+        run: |
+          mkdir -p out
+          docker run --rm --privileged \
+            -v "$PWD/out:/out" \
+            ghcr.io/blue-build/cli:latest \
+            generate-iso --iso-name hydraos --output-dir /out image ghcr.io/k6-veni/hydraos:latest
 
       - name: Upload ISO artifact
         uses: actions/upload-artifact@v4
         with:
           name: hydraos-iso
-          path: "*.iso"
+          path: out/*.iso
