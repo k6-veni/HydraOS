@@ -1,0 +1,27 @@
+name: Build ISO
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  build-iso:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate ISO
+        uses: blue-build/github-action/generate-iso@v1.9
+        with:
+          image: ghcr.io/k6-veni/hydraos:latest
+          iso_name: hydraos
+
+      - name: Upload ISO artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: hydraos-iso
+          path: "*.iso"
