@@ -39,7 +39,7 @@ jobs:
             bluebuild -vv generate-iso --iso-name hydraos --output-dir /out image ghcr.io/k6-veni/hydraos:latest
 
       - name: Upload ISO artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: hydraos-iso
           path: out/*.iso
